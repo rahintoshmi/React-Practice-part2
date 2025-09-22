@@ -5,6 +5,7 @@ import Counter from './Counter'
 import Users from './Users'
 import Friends from './Friends'
 import Posts from './Posts'
+import Players from './Players'
 
 function App() {
 const fetchPosts=async()=>{
@@ -32,6 +33,7 @@ const fetchPromise= fetchFreinds();
   return (
     <>
       <h3>Vite + React</h3>
+      <Players></Players>
       <Suspense>
         <Posts fetchPost={fetchPost}></Posts>
       </Suspense>
