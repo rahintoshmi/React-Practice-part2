@@ -1,6 +1,9 @@
+import { Suspense } from 'react'
 import './App.css'
 import Batsman from './Batsman'
 import Counter from './Counter'
+import Users from './Users'
+import Friends from './Friends'
 
 function App() {
   
@@ -14,11 +17,24 @@ const handleAdd = (num) => {
   const numAdd= num+5;
   alert(numAdd);
 }
+const fetchFreinds=async()=>{
+  const freinds= await fetch("https://jsonplaceholder.typicode.com/users")
+  return freinds.json();
+}
+const fetchUsers = fetch("https://jsonplaceholder.typicode.com/users")
+.then(res=> res.json())
+const fetchPromise= fetchFreinds();
   return (
     <>
       <h3>Vite + React</h3>
+      <Suspense fallback={<h3>Friends are coming...</h3>}>
+        <Friends fetchPromise={fetchPromise}></Friends>
+      </Suspense>
+      <Suspense fallback={<h3>Users coming....</h3>}>
+        <Users fetchUsers={fetchUsers}></Users>
+      </Suspense>
       <Batsman>
-        
+
       </Batsman>
       <Counter></Counter>
       <button onClick={handleClick}>Click me</button>
