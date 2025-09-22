@@ -1,4 +1,6 @@
 import './App.css'
+import Batsman from './Batsman'
+import Counter from './Counter'
 
 function App() {
   
@@ -15,6 +17,10 @@ const handleAdd = (num) => {
   return (
     <>
       <h3>Vite + React</h3>
+      <Batsman>
+        
+      </Batsman>
+      <Counter></Counter>
       <button onClick={handleClick}>Click me</button>
       <button onClick={function handleClick2(){
         alert("I am clicked 2")
