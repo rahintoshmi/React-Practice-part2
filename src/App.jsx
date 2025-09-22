@@ -4,9 +4,14 @@ import Batsman from './Batsman'
 import Counter from './Counter'
 import Users from './Users'
 import Friends from './Friends'
+import Posts from './Posts'
 
 function App() {
-  
+const fetchPosts=async()=>{
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts');
+  return res.json();
+}
+const fetchPost= fetchPosts();
 function handleClick(){
   alert("i am clicked!")
 }
@@ -27,6 +32,9 @@ const fetchPromise= fetchFreinds();
   return (
     <>
       <h3>Vite + React</h3>
+      <Suspense>
+        <Posts fetchPost={fetchPost}></Posts>
+      </Suspense>
       <Suspense fallback={<h3>Friends are coming...</h3>}>
         <Friends fetchPromise={fetchPromise}></Friends>
       </Suspense>
